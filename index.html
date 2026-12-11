@@ -126,12 +126,70 @@
       box-shadow: 0 1px 12px rgba(23, 22, 20, 0.05);
     }
 
-    /* Animated Equalizer Bars for Sound Toggle */
-    .eq-bar {
+    /* Tactile Architectural Sound Toggle Switch Button */
+    .sound-toggle-btn {
+      background-color: #EFE8DC;
+      border: 1px solid #C8BBA4;
+      color: #5A5247;
+      box-shadow: 0 1px 4px rgba(23, 22, 20, 0.06);
+      transition: background-color 0.28s ease, border-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease, transform 0.18s ease;
+    }
+
+    .sound-toggle-btn:hover {
+      border-color: #9E783B;
+      box-shadow: 0 2px 8px rgba(20, 58, 50, 0.12);
+    }
+
+    .sound-toggle-btn:active {
+      transform: scale(0.97);
+    }
+
+    .sound-toggle-btn.sound-active {
+      background-color: #E7F0EB;
+      border-color: rgba(20, 58, 50, 0.45);
+      color: #143A32;
+    }
+
+    .sound-toggle-btn .eq-bar {
       width: 2px;
-      background-color: var(--emerald);
+      background-color: #8E816F;
       transform-origin: bottom;
-      transition: height 0.25s ease, opacity 0.25s ease;
+      transition: height 0.25s ease, opacity 0.25s ease, background-color 0.25s ease;
+    }
+
+    .sound-toggle-btn.sound-active .eq-bar {
+      background-color: var(--emerald);
+    }
+
+    .sound-switch-track {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 34px;
+      height: 18px;
+      border-radius: 9999px;
+      background-color: #BEB29F;
+      padding: 2px;
+      transition: background-color 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      flex-shrink: 0;
+    }
+
+    .sound-toggle-btn.sound-active .sound-switch-track {
+      background-color: var(--emerald);
+    }
+
+    .sound-switch-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background-color: #FAF6EE;
+      box-shadow: 0 1px 3px rgba(23, 22, 20, 0.25);
+      transform: translateX(0);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sound-toggle-btn.sound-active .sound-switch-thumb {
+      transform: translateX(16px);
     }
 
     .sound-active .eq-bar-1 { animation: eqPulse 0.9s ease-in-out infinite alternate; }
@@ -141,26 +199,7 @@
 
     @keyframes eqPulse {
       0% { height: 4px; opacity: 0.5; }
-      100% { height: 15px; opacity: 1; }
-    }
-
-    /* Subtle Pulse Inviting User to Enable Sound */
-    .sound-invite-dot {
-      width: 6px;
-      height: 6px;
-      background-color: var(--gold);
-      border-radius: 9999px;
-      animation: invitePulse 2.2s ease-in-out infinite;
-    }
-
-    .sound-active .sound-invite-dot {
-      animation: none;
-      background-color: var(--emerald);
-    }
-
-    @keyframes invitePulse {
-      0%, 100% { opacity: 0.35; transform: scale(0.9); }
-      50% { opacity: 1; transform: scale(1.25); }
+      100% { height: 14px; opacity: 1; }
     }
 
     /* Masked Editorial Text Reveal (Extra vertical headroom for Arabic dots/descenders) */
@@ -415,26 +454,30 @@
         </span>
       </a>
 
-      <!-- Right: Studio Sound Toggle Control (ON by Default) -->
+      <!-- Right: Studio Sound Toggle Switch Button (ON by Default) -->
       <button
         id="soundToggleBtn"
         type="button"
-        aria-pressed="true"
+        role="switch"
+        aria-checked="true"
         aria-label="Toggle Theme Music"
-        class="sound-active inline-flex items-center gap-3.5 py-1.5 px-2 text-left cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#143A32]"
+        class="sound-toggle-btn sound-active inline-flex items-center gap-2.5 rounded-full py-1.5 pl-3.5 pr-2.5 cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#143A32] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6EE]"
       >
-        <span class="sound-invite-dot" aria-hidden="true"></span>
-
         <!-- Animated Vertical Equalizer Bars -->
-        <span class="flex items-end gap-[3px] h-4 w-4" aria-hidden="true">
-          <span class="eq-bar eq-bar-1 h-[5px]"></span>
-          <span class="eq-bar eq-bar-2 h-[9px]"></span>
-          <span class="eq-bar eq-bar-3 h-[6px]"></span>
-          <span class="eq-bar eq-bar-4 h-[11px]"></span>
+        <span class="flex items-end gap-[2.5px] h-3.5 w-3.5" aria-hidden="true">
+          <span class="eq-bar eq-bar-1 h-[4px]"></span>
+          <span class="eq-bar eq-bar-2 h-[8px]"></span>
+          <span class="eq-bar eq-bar-3 h-[5px]"></span>
+          <span class="eq-bar eq-bar-4 h-[10px]"></span>
         </span>
 
-        <span id="soundLabelEn" class="font-sans-ui text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-medium text-[#171614]">
+        <span id="soundLabelEn" class="font-sans-ui text-[11px] sm:text-xs uppercase tracking-[0.16em] font-semibold">
           Sound On
+        </span>
+
+        <!-- Sliding Toggle Switch -->
+        <span class="sound-switch-track" aria-hidden="true">
+          <span class="sound-switch-thumb"></span>
         </span>
       </button>
     </div>
@@ -966,7 +1009,7 @@
         <div class="w-full max-w-sm h-px bg-[#D3C2AC] mx-auto my-9"></div>
 
         <!-- Confirmation Actions -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+        <div class="flex items-center justify-center">
           <button
             id="confirmCalendarBtn"
             type="button"
@@ -980,20 +1023,6 @@
             </span>
             <span dir="rtl" lang="ar" class="font-arabic text-base mt-0.5 opacity-95">
               إضافة إلى التقويم
-            </span>
-          </button>
-
-          <button
-            id="registerAnotherBtn"
-            type="button"
-            data-sound-hover
-            class="inline-flex flex-col items-center justify-center border-b border-[#8E4B32] text-[#8E4B32] hover:text-[#1D1916] hover:border-[#1D1916] py-2 px-2 transition-colors cursor-pointer focus:outline-none"
-          >
-            <span class="font-sans-ui text-xs uppercase tracking-[0.2em] font-medium">
-              Register Another Guest
-            </span>
-            <span dir="rtl" lang="ar" class="font-arabic text-base mt-0.5">
-              تسجيل ضيف آخر
             </span>
           </button>
         </div>
@@ -1866,7 +1895,6 @@
       const confirmedNameText = document.getElementById("confirmedNameText");
       const confirmedPhoneText = document.getElementById("confirmedPhoneText");
       const confirmedCountText = document.getElementById("confirmedCountText");
-      const registerAnotherBtn = document.getElementById("registerAnotherBtn");
 
       let guestCount = 1;
 
@@ -1953,22 +1981,6 @@
         void confirmView.offsetWidth;
         confirmView.classList.add("view-swap");
       });
-
-      registerAnotherBtn.addEventListener("click", () => {
-        nameInput.value = "";
-        phoneInput.value = "";
-        guestCount = 1;
-        countDisplay.textContent = "1";
-        nameError.classList.add("hidden");
-        phoneError.classList.add("hidden");
-
-        confirmView.classList.add("hidden");
-        formView.classList.remove("hidden");
-        formView.classList.remove("view-swap");
-        void formView.offsetWidth;
-        formView.classList.add("view-swap");
-        nameInput.focus();
-      });
     }
 
     /**
@@ -1980,7 +1992,7 @@
       const soundBtn = document.getElementById("soundToggleBtn");
       const soundLabelEn = document.getElementById("soundLabelEn");
       if (!soundBtn) return;
-      soundBtn.setAttribute("aria-pressed", String(active));
+      soundBtn.setAttribute("aria-checked", String(active));
       soundBtn.classList.toggle("sound-active", active);
       if (soundLabelEn) soundLabelEn.textContent = active ? "Sound On" : "Sound Off";
     }
